@@ -1,0 +1,758 @@
+<style type="text/css">:root {
+        --font-family: 'Visby CF', san-serif;
+        --bg-dark: #282826;
+        --text-white: #FFF;
+        --text-black: #000;
+        --bg-dark: #282826;
+        --bg-blue: #0EA0BA;
+        --primary-text-color: #f0ece5;
+        --secondary-text-color: #b6bbc4;
+        --description-text-color: #949ca9;
+        --primary-background-color: #191919;
+        --secondary-background-color: #3a5a40;
+        --background-blend-delay: 0.5s;
+        --text-animation-slide-delay: 1s;
+        --text-animation-opacity-delay: 1.2s;
+        --content-max-width: 1000px;
+      }
+      /* ----- global text ----- */
+      .primary-header-text {
+        color: var(--primary-text-color);
+        padding: 15px 20px;
+        margin: 0;
+        font-size: 28px;
+      }
+      .secondary-header-text {
+        color: var(--primary-text-color);
+        font-size: 22px;
+        padding: 15px 20px;
+      }
+      .primary-body-text {
+        margin: 0;
+        padding: 10px 20px;
+        color: var(--secondary-text-color);
+        font-size: 16px;
+      }
+      .description {
+        font-size: 16px;
+        color: var(--description-text-color);
+        padding: 10px 30px;
+      }
+      .parallax .description,
+      .parallax-blend .description {
+        position: absolute !important;
+        bottom: 20px !important;
+        right: 20px;
+      }
+      .wrapper-body {
+        background-color: var(--primary-background-color);
+      }
+      /* ----- splash laoder ----- */
+      .loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 120vh;
+        z-index: 999999999;
+        backdrop-filter: blur(10px);
+        background-color: var(--primary-background-color);
+        opacity: 1;
+        transition: all 1s ease-in;
+      }
+      .loader.disabled {
+        opacity: 0;
+        backdrop-filter: blur(0);
+      }
+      /* ----- animation classes ----- */
+      .animate-bg-shadow:after,
+      .animate-bg-blur:after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 120%;
+      }
+      .animate-bg-shadow:after {
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        transition: opacity var(--background-blend-delay) ease-in;
+      }
+      .animate .animate-bg-shadow:after {
+        opacity: 1;
+      }
+      .animate-bg-blur:after {
+        -webkit-backdrop-filter: blur(0px);
+        backdrop-filter: blur(0px);
+        transition: all var(--background-blend-delay) ease-in;
+      }
+      .animate .animate-bg-blur:after {
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(5px);
+      }
+      /* ----- text opacity animation classes ----- */
+      .text .opacity {
+        opacity: 0;
+        scale: 0.9;
+        transition: scale, opacity;
+        transition-duration: var(--text-animation-opacity-delay);
+        transition-timing-function: ease-in-out;
+      }
+      .text .opacity.animate {
+        opacity: 1;
+        scale: 1;
+      }
+      /* ----- text slide animation classes ----- */
+      .slide {
+        transform: translate3d(-100%, 0, 0);
+        opacity: 0.5;
+        transition: all var(--text-animation-slide-delay) ease;
+      }
+      .slide.animate {
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+      }
+      .slide.out:not(.animate) {
+        transform: translate3d(100%, 0, 0);
+        opacity: 1;
+      }
+      /* ---------------- header ---------------- */
+      .parallax-blend {
+        position: relative;
+        .background-content {
+          position: sticky;
+          top: 0px;
+          height: 100vh;
+          .media {
+            img,
+            video {
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              width: 100%;
+              height: 120%;
+              transform: translate(-50%, -50%);
+              -o-object-fit: cover;
+              object-fit: cover;
+              -o-object-position: center;
+              object-position: center;
+            }
+          }
+        }
+        .text-content {
+          margin-top: -100vh;
+          .text {
+            height: 120vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            position: relative;
+            overflow: hidden;
+            .container:not(.active) {
+              max-width: var(--content-max-width);
+            }
+            .container.active {
+              background: rgba(0, 0, 0, 0.5);
+              padding: 10px 20px;
+              min-width: 300px;
+              max-width: 600px;
+              opacity: 1;
+              width: 80%;
+            }
+            .container.active.opacity {
+              opacity: 0;
+              scale: 0.9;
+              transition: scale, opacity;
+              transition-duration: var(--text-animation-opacity-delay);
+              transition-timing-function: ease-in-out;
+            }
+            .container.active.slide {
+              transition: transform 0.3s ease-in;
+            }
+            .container.active.slide.left {
+              transform: translateX(-100%);
+            }
+            .container.active.slide.right {
+              transform: translateX(100%);
+            }
+            &.animate .container.active.opacity {
+              opacity: 1;
+              scale: 1;
+            }
+            &.animate .container.active.center {
+              transform: translateX(0);
+            }
+            &.animate .container.active.left {
+              transform: translateX(-9vw);
+            }
+            &.animate .container.active.right {
+              transform: translateX(9vw);
+            }
+          }
+        }
+      }
+      /* ---------------- fixed ---------------- */
+      .fixed {
+        z-index: 2;
+        position: relative;
+        .container {
+          width: 100%;
+          height: fit-content;
+          background: var(--primary-background-color);
+          padding: 0px 0;
+          overflow: hidden;
+          .flex {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            flex-direction: row;
+            justify-content: center;
+            max-width: var(--content-max-width);
+            margin: 0 auto;
+            column-gap: 20px;
+            .content {
+              flex: 1 1 400px;
+              align-self: flex-start;
+            }
+          }
+          .content {
+            width: 100%;
+            margin: 0 auto;
+            max-width: var(--content-max-width);
+            video,
+            img {
+              width: 100%;
+            }
+          }
+        }
+        &.shadow {
+          filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.8));
+        }
+      }
+      /* ---------------- parallax ---------------- */
+      .parallax {
+        position: relative;
+        width: 100%;
+        height: 120vh;
+        overflow: hidden;
+        .content {
+          position: absolute;
+          width: 100%;
+          height: 120%;
+          box-sizing: border-box;
+          clip: rect(0 auto auto 0);
+          clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        .content .media {
+          position: fixed;
+          top: 0;
+          left: 0;
+          display: block;
+          width: 100%;
+          height: 120%;
+          background-repeat: no-repeat;
+          background-attachment: scroll;
+          background-position: 50%;
+          background-size: cover;
+        }
+        .content .text {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          z-index: 1;
+          box-sizing: border-box;
+          width: 100%;
+          max-width: var(--content-max-width);
+          padding: 0 10px 0 15px;
+          margin: 0 auto;
+          transform: translate(-50%, -50%);
+        }
+        .content .media img,
+        .content .media video {
+          -o-object-fit: cover;
+          object-fit: cover;
+          -o-object-position: center center;
+          object-position: center center;
+          width: 100%;
+          height: 120vh;
+        }
+      }
+      @media screen and (-webkit-min-device-pixel-ratio: 0) {
+        .parallax .content {
+          clip: auto;
+          clip-path: auto;
+          mask-image: -webkit-linear-gradient(top, #ffffff 0%, #ffffff 100%);
+          -webkit-mask-image: -webkit-linear-gradient(top,
+              #ffffff 0%,
+              #ffffff 100%);
+        }
+      }
+      @media only screen and (min-width: 600px) {
+        .primary-header-text {
+          font-size: 32px;
+        }
+        .secondary-header-text {
+          font-size: 24px;
+        }
+        .primary-body-text {
+          font-size: 18px;
+        }
+        .fixed .content .media {
+          position: relative;
+        }
+        .fixed .content .media.insetShadow:after {
+          content: "";
+          top: 0;
+          left: 0;
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          box-shadow: inset 0 0 8px 20px var(--primary-background-color);
+        }
+      }
+</style>
+<div class="wrapper-body" style="--description-text-color:#f5f9ff;--primary-background-color:#01101b;--primary-text-color:#ffffff;--secondary-text-color:#f0f0f0;">
+    <div class="fixed shadow">
+        <div class="container">
+            <div class="content">
+                <div class="media-content">
+                    <div class="media">
+                        <img src="https://www.asiaone.com/sites/default/files/inline-images/LOVE%20OR%20LURE-min.png" alt="" decoding="async" loading="lazy" preload="none" width="1201" height="631">
+                    </div>
+                </div>
+                <div class="text" style="text-align:center;">
+                    &nbsp;
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed">
+        <div class="container">
+            <div class="content">
+                <div class="text" style="text-align:left;">
+                    <div class="primary-body-text observe opacity out">
+                        She was in her late thirties and looking for a romantic partner. Like most people today, Pauline (not her real name) turned to dating apps to find a suitable match. She was even open to dating outside her home country, Singapore, if it meant a wider pool of eligible bachelors.
+                    </div>
+                    <div class="primary-body-text observe opacity out">
+                        With that, she took to Litmatch, a dating app popular in wider Asia, in hopes of finding some companionship. Without giving it much thought to whether a long-lasting relationship would flourish from this venture, she browsed matches with an innocent desire for genuine connection and conversation.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="parallax">
+        <div class="content observe out animate">
+            <div class="media-content">
+                <div class="media animate-bg-shadow">
+                    <img src="https://www.asiaone.com/sites/default/files/inline-images/Chinese%20Business%20Man-min.png" alt="" decoding="async" loading="lazy" preload="none" width="2001" height="1001">
+                </div>
+            </div>
+            <div class="text" style="text-align:left;">
+                <div class="primary-header-text observe slide out">
+                    Meeting 'the one'
+                </div>
+                <div class="primary-body-text observe slide out">
+                    Not long after, she found exactly what she was looking for. He was a "Chinese businessman based in Hong Kong named Yunzhi, who specialised in red wine sales".
+                </div>
+                <div class="primary-body-text observe slide out">
+                    They shared the same interests in pop culture, and talked about their favourite movies, food - even lifelong dreams. She felt seen and cared for. They coupled up within a month of their relationship.
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed shadow">
+        <div class="container">
+            <div class="content">
+                <div class="media-content">
+                    <div class="media insetShadow">
+                        <img src="https://www.asiaone.com/sites/default/files/inline-images/Text%20Message%20Conversation-min.png" alt="" decoding="async" loading="lazy" preload="none" width="2001" height="1201">
+                    </div>
+                </div>
+                <div class="text" style="text-align:left;">
+                    <div class="primary-body-text observe opacity in">
+                        Once, he asked her: “Do you have any goals in life?”, to which she earnestly responded, “Yes. I want to open my own cafe.”
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        Seemingly enthused by her passion, he sprang into action immediately, detailing plans to help her achieve her lifelong aspiration.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        What she thought was the start of a combined pursuit for a beautiful future together would soon end up putting her in financial peril, and even her family in harm’s way.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        Pauline is a victim of a variant of investment scams, which involves scammers befriending and gaining the trust of victims before introducing fake investment opportunities to them. This variant is also known as the “pig butchering” scam in popular media. While most would envision investment scams to occur by falling for get-rich-quick schemes, scammers are constantly refining their methods to gain the trust of victims, enhance their chances of success and avoid detection.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        Scammers like Yunzhi use the befriending approach to lure victims in, exploiting the trust and rapport built from their relationships to introduce and guide them to “investment opportunities”.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="parallax-blend">
+        <div class="background-content">
+            <div class="background" id="o1016-0">
+                <div class="media-content">
+                    <div class="media animate-bg-shadow">
+                        <img src="https://www.asiaone.com/sites/default/files/inline-images/Gold%20Investment-min.png" alt="" decoding="async" loading="lazy" preload="none" width="2001" height="1201">
+                    </div>
+                </div>
+            </div>
+            <div class="background" style="opacity:0;" id="o1016-1">
+                &nbsp;
+            </div>
+        </div>
+        <div class="text-content">
+            <div class="text observe in" style="text-align:left;" id="o1016-0">
+                <div class="container active right opacity">
+                    <div class="primary-header-text observe false in">
+                        The 'investment opportunity'
+                    </div>
+                    <div class="primary-body-text observe false in">
+                        Having gained Pauline’s trust and goodwill as a romantic partner, Yunzhi advised Pauline that her salary as a retail operations employee was insufficient to even set aside money for savings every month, much less to realise her dreams of opening a cafe.
+                    </div>
+                    <div class="primary-body-text observe false in">
+                        He propositioned that the investment opportunities would build a better future not just for herself, but for them as a couple, and that he had many friends in the finance industry who taught him ways to grow his wealth. One of which, was through gold investments.
+                    </div>
+                    <div class="primary-body-text observe false in">
+                        Pauline had her reservations. She knew nothing about investments.
+                    </div>
+                </div>
+            </div>
+            <div class="text observe control-opacity in" style="text-align:left;" id="o1016-1">
+                <div class="container active center opacity">
+                    <div class="primary-body-text observe false in">
+                        But he assured her that the site she was investing in was a well-renowned capital market company, and that he would guide her through every step of the process.
+                    </div>
+                    <div class="primary-body-text observe false in">
+                        Sure enough, a simple Google search revealed to Pauline that the mentioned company was a leading service provider for investments globally.
+                    </div>
+                    <div class="primary-body-text observe false in">
+                        But it was all a ruse. In retrospect, Pauline realised that the website that Yunzhi had sent her was a fake website that was vastly different from the legitimate company’s - scammers were just misusing the company’s name and reputation.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed shadow">
+        <div class="container">
+            <div class="flex">
+                <div class="content">
+                    <div class="text" style="text-align:left;">
+                        <div class="primary-body-text observe opacity in">
+                            The scam website had a feature for victims to enter the value of their investment.
+                        </div>
+                        <div class="primary-body-text observe opacity in">
+                            After which, they had to chat with a customer service agent via the Line instant messaging app to transfer monies via PayNow, which will then place money into their ‘investment’ accounts.
+                        </div>
+                        <div class="primary-body-text observe opacity in">
+                            Pauline began her ‘investment’ journey cautiously - just $1,000 to start.
+                        </div>
+                        <div class="primary-body-text observe opacity in">
+                            Yunzhi then cajoled her saying it was “too little” to amount to any significant gains. So, she put another $1,000. And then another.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed shadow">
+        <div class="container">
+            <div class="content">
+                <div class="media-content">
+                    <div class="media">
+                        <img src="https://www.asiaone.com/sites/default/files/inline-images/Tax%20Payment%20Required-min.png" alt="" decoding="async" loading="lazy" preload="none" width="2001" height="1201">
+                    </div>
+                </div>
+                <div class="text" style="text-align:left;">
+                    <div class="primary-header-text observe opacity in">
+                        Tax payment required
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        Soon, seeing that her investment made some profits, she thought it was time to withdraw everything from her account. That was when customer service had informed her that an upfront payment of 10 per cent tax from ‘IRAS’ (Inland Revenue Authority of Singapore) was required to process her earnings, which did not make financial sense as she had not even earned past 10 per cent of her initial capital.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        Yunzhi assured her that this process was completely above-board. In fact, he too had to pay a 10 per cent tax just to take out his earnings.
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <div class="text" style="text-align:left;">
+                    <div class="primary-body-text observe opacity in">
+                        He then offered her a better deal. Now, he was asking for her support of the 10 per cent tax to reap his investment earnings. And unlike Pauline’s token amount of a couple thousand, Yunzhi’s account was supposedly worth $450,000.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        “I just need $45,000 to withdraw it,” he said, appealing to Pauline for her help with funding the tax. He promised that the earnings from his investments would go to building their future together, and a step closer to her dream of opening a cafe.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="parallax-blend">
+        <div class="background-content">
+            <div class="background" id="o1330-0">
+                <div class="media-content">
+                    <div class="media animate-bg-shadow">
+                        <img src="https://www.asiaone.com/sites/default/files/inline-images/Weighing%20Scale-min.png" alt="" decoding="async" loading="lazy" preload="none" width="2001" height="1201">
+                    </div>
+                </div>
+            </div>
+            <div class="background" style="opacity:0;" id="o1330-1">
+                <div class="media-content">
+                    <div class="media animate-bg-shadow animate-bg-blur">
+                        <img src="https://www.asiaone.com/sites/default/files/inline-images/Depressed%20-%28-min.png" alt="" decoding="async" loading="lazy" preload="none" width="2000" height="1001">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-content">
+            <div class="text observe in" style="text-align:left;" id="o1330-0">
+                <div class="container active left">
+                    <div class="primary-body-text observe false in">
+                        Pauline didn’t have the money. But she was on the verge of having everything she dreamt of. Just $45,000 away from owning a little pot of gold with her perfect man, and a little cafe to call her own.
+                    </div>
+                    <div class="primary-body-text observe false in">
+                        She decided she couldn’t put a price on happiness, not when it was close enough to taste. Yunzhi advised that she took a loan, and she obliged.
+                    </div>
+                    <div class="primary-body-text observe false in">
+                        However, her credit score and salary had her maxing out a loan of $1,500 from licensed moneylenders. He advised her to find other sources.
+                    </div>
+                    <div class="primary-body-text observe false in">
+                        Now, Yunzhi really needed her to buy his plan. He put on a sob story. “I think I might sell my house to get the money,” he told her, suggesting his commitment to this action plan.
+                    </div>
+                    <div class="primary-body-text observe false in">
+                        Pauline was determined to help. She sought loans from some online moneylenders (which are illegal in Singapore) for a sum of $40,000.
+                    </div>
+                </div>
+            </div>
+            <div class="text observe control-opacity in" style="text-align:left;" id="o1330-1">
+                <div class="container">
+                    <div class="primary-header-text observe opacity in">
+                        Dreams dashed
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        Long story short, she didn’t get it. The moneylenders deposited a ‘trial’ $400 into her bank account and demanded that she send back $2,000 days after - even going so far as to show up at her doorstep and hounding her family members for payment. This caused her family much distress.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        Yunzhi continued with his dramatic ploy – suggesting that he had embezzled company funds for the tax payment and needed her help, pleading to her with the urgency of the situation.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        Alas, he sensed that Pauline had nothing left to give and promptly disappeared from her life. He told her he was being ‘caught’ by policemen in Hong Kong for his white-collar crimes.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        It took her a while after Yunzhi disappeared for Pauline to come to the realisation that she had been lied to all along about the gold investment, the businessman, the tax payment, everything.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        “I was more upset than angry,” she said. “I never met him before, but I really liked him. I trusted everything he told me.”
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed">
+        <div class="container">
+            <div class="content">
+                <div class="text" style="text-align:left;">
+                    <div class="primary-header-text observe opacity in">
+                        Why do people fall for scams?
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        “For scams that require a lot of grooming, [the victim] is in the flow. And it is very hard to break out of it,” said Carolyn Misir, Principal Psychologist, Police Psychological Services Department, Singapore Police Force.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        “Unless somebody else knows, and they say, ‘Look at all the red flags’,” she adds. This is why it is advisable for victims to consult a trusted loved one when they are caught in a highly emotional situation.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        In Pauline’s case, scammers used the befriending approach to gain her trust, making it easier to get her buy-in when investment opportunities were presented to her.
+                    </div>
+                    <div class="primary-header-text observe opacity in">
+                        Other investment scam variants to be wary of
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        Investments scams may also take other forms online.
+                    </div>
+                </div>
+            </div>
+            <div class="content">
+                <div class="media-content">
+                    <div class="media">
+                        <img src="https://www.asiaone.com/sites/default/files/inline-images/Investment%20Scams_SocMed%20Ads%20%281%29.PNG" alt="" decoding="async" loading="lazy" preload="none" width="1004" height="785">
+                    </div>
+                </div>
+                <div class="text" style="text-align:left;">
+                    <div class="primary-body-text observe opacity in">
+                        When on the lookout for genuine investment opportunities, victims had come across investment advertisements on social media platforms such as Instagram or Facebook. After clicking into links, they may be redirected to messaging applications, or to an ‘investment’ website where they may be asked to provide personal particulars and deposit monies. Scammers then make away with these funds.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        Another type of scam could start off as being added into chat groups that perpetuate investment scams, even when unsolicited. These operate on the psychological tactic of social proof, where testimonials are left by peers who have successfully achieved gains. Everyone involved is usually orchestrating a scam.
+                    </div>
+                    <div class="primary-body-text observe opacity in">
+                        Here is how you can take measures to transact safely online:
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed">
+        <div class="container">
+            <div class="flex">
+                <div class="content">
+                    <div class="media-content">
+                        <div class="media">
+                            <img src="https://www.asiaone.com/sites/default/files/inline-images/SPF%20-%20DO%20NOT_0.png" alt="" decoding="async" loading="lazy" preload="none" width="2001" height="1536">
+                        </div>
+                    </div>
+                    <div class="text" style="text-align:right;">
+                        &nbsp;
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed shadow">
+        <div class="container">
+            <div class="flex">
+                <div class="content">
+                    <div class="text" style="text-align:left;">
+                        <div class="primary-body-text observe opacity in">
+                            After being burnt multiple times, Pauline decided she needed the support of a trusted family member to intervene.
+                        </div>
+                        <div class="primary-body-text observe opacity in">
+                            She and her mom went to the bank to close old bank accounts, and started a new joint account, for which only Pauline’s mom had access to ATM cards.
+                        </div>
+                        <div class="primary-body-text observe opacity in">
+                            They were also advised to activate the “money lock” feature to secure a portion of their savings.
+                        </div>
+                        <div class="primary-body-text observe opacity in">
+                            Here are some ways for members of the public to bank safely and securely:
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fixed">
+        <div class="container">
+            <div class="flex">
+                <div class="content">
+                    <div class="media-content">
+                        <div class="media">
+                            <img src="https://www.asiaone.com/sites/default/files/inline-images/SPF%20-%20SECURE%20BANK%402x_2.png" alt="" decoding="async" loading="lazy" preload="none" width="4001" height="2300">
+                        </div>
+                    </div>
+                    <div class="text" style="text-align:left;">
+                        <div class="primary-body-text observe opacity in">
+                            Having encountered multiple scams, Pauline knows better now.
+                        </div>
+                        <div class="primary-body-text observe opacity in">
+                            “I will not trust anyone online so easily again. And I will check with a friend or family member next time.”
+                        </div>
+                        <div class="primary-body-text observe opacity in">
+                            If you are unsure whether a situation you are faced with is a scam, call the 24/7 ScamShield Helpline at 1799.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style type="text/css">.footer-section {
+    flex: 1;
+    background-color: #001F58;
+    flex-direction: column;
+    color: var(--text-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 2rem;
+  }
+  .footer-section .logo-btn {
+    cursor: pointer;
+  }
+  .footer-section .footer-details {
+    max-width: 600px;
+  }
+  .item-center,
+  .f-text {
+    line-height: 1.4;
+    text-align: center;
+  }
+  .f-text {
+    grid-column: span 8 / span 8;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    grid-column-start: 3;
+  }
+</style>
+<div class="footer-section">
+    <div class="item-center">
+        THIS ARTICLE WAS WRITTEN IN PARTNERSHIP WITH
+    </div>
+    <a class="logo-btn" href="https://www.police.gov.sg/" target="_blank"><img src="https://media.asiaone.com/microsite/spf/imgs/spf_credit_logo.png" alt="Singapore Police Force Logo" width="250" height="100"></a>
+    <div class="footer-details">
+        <div class="f-text">
+            PRODUCED BY: Kimi Ang, Lynette Phua, Lavinna Kaur, Desmond Chua, Deborah Tan, Jia Jun Tan
+        </div>
+        <div class="f-text">
+            <script>
+                  function initObserver() {
+                    function handleIntersection(entries, observer) {
+                      entries.forEach((entry) => {
+                        const target = entry.target;
+                        const inViewPercent = entry.intersectionRatio;
+                        const opacityVal = inViewPercent > 0.9 ? 1 : inViewPercent;
+                        const boundingBox = entry.target.getBoundingClientRect();
+                        const elementCenter = boundingBox.top + boundingBox.height / 2;
+                        const viewportCenter = window.innerHeight / 2;
+                        if (elementCenter < viewportCenter) {
+                          target.classList.add("out");
+                          target.classList.remove("in");
+                        } else {
+                          target.classList.add("in");
+                          target.classList.remove("out");
+                        }
+                        const headerParallaxBackground = target.id
+                          ? document.querySelector(`#${target.id}`)
+                          : null;
+                        if (headerParallaxBackground) {
+                          if (
+                            target.classList.contains("control-opacity") &&
+                            target.classList.contains("in")
+                          ) {
+                            headerParallaxBackground.style.opacity = opacityVal;
+                          }
+                        }
+                        if (entry.isIntersecting) {
+                          target.classList.add("animate");
+                          headerParallaxBackground &&
+                            headerParallaxBackground.classList.add("animate");
+                        } else {
+                          target.classList.remove("animate");
+                          headerParallaxBackground &&
+                            headerParallaxBackground.classList.remove("animate");
+                        }
+                      });
+                    }
+                    const options = {
+                      threshold: Array.from({length: 41}, (_, index) =>
+                        Number((index * 0.025).toFixed(2)),
+                      ),
+                    };
+                    const observer = new IntersectionObserver(handleIntersection, options);
+                    document.querySelectorAll(".observe").forEach(function (el) {
+                      observer.observe(el);
+                    });
+                  }
+                  document.addEventListener("DOMContentLoaded", function () {
+                    initObserver();
+                    const loader = document.querySelector(".loader");
+                    setTimeout(() => loader.classList.add("disabled"), 100);
+                    setTimeout(() => loader.remove(), 1100);
+                  });
+                </script>
+        </div>
+    </div>
+</div>

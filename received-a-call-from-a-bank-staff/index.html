@@ -1,0 +1,1842 @@
+<style type="text/css">:root {
+    --font-family: 'Visby CF', sans-serif;
+    --bg-dark: #282826;
+    --text-white: #FFF;
+    --text-black: #000;
+    --success-color: #26C147;
+    --error-color: rgba(208, 56, 56, 1);
+    --light-blue: #A1E7F3;
+    --bg-white: #F3F6F8;
+    --light-dark: #333;
+    --bg-blue: #0EA0BA;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family);
+    line-height: 1.4;
+}
+.page-container {
+    width: 100%;
+    font-size: 16px;
+    overflow-x: hidden;
+    background-color: var(--bg-white);
+}
+.page-container a{
+  text-decoration: underline;
+  color: #ff6d00;
+}
+.banner-img {
+    max-width: 100%;
+    height: auto;
+    width: 100vw;
+}
+.middle-section {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin: 3rem auto;
+}
+.social-links .more-icons-container {
+    position: relative;
+    display: inline-block;
+}
+.social-links .more-icons-container .more-icons-expand-container {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding-top: 8px;
+    display: flex;
+    gap: 8px;
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 15px 10px;
+    margin-top: 8px;
+    border: 1px solid #282826;
+    box-shadow: 0 2px 8px var(--bg-dark);
+    opacity: 0;
+    visibility: auto;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+.social-links .more-icons-container .more-icons-expand-container::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 8px;
+    height: 8px;
+    background: var(--bg-white);
+    border-left: 1px solid var(--bg-dark);
+    border-top: 1px solid var(--bg-dark);
+}
+.more-icons-container:hover .more-icons-expand-container {
+    opacity: 1;
+    visibility: visible;
+}
+.more-icons-container:hover .more-icons-expand-container {
+    background-color: #f0f0f0;
+}
+.social-links {
+    text-align: center;
+    margin-bottom: 3rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.social-links .facebook-icon,
+.social-links .facebook-msg-icon,
+.social-links .linkedin-icon,
+.social-links .pinterest-icon,
+.social-links .raddit-icon,
+.social-links .more-icon,
+.social-links .telegram-icon,
+.social-links .twitter-icon,
+.social-links .whatsapp-icon,
+.social-links .email-icon {
+    height: 35px;
+    width: 35px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+}
+.facebook-icon {
+    background-image: url("https://media.asiaone.com/microsite/spf/imgs/social_btn_fb.svg");
+}
+.facebook-msg-icon {
+    background-image: url("https://media.asiaone.com/microsite/spf/imgs/social_btn_fb_messenger.svg");
+}
+.linkedin-icon {
+    background-image: url("https://media.asiaone.com/microsite/spf/imgs/social_btn_linkedin.svg");
+}
+.pinterest-icon {
+    background-image: url("https://media.asiaone.com/microsite/spf/imgs/social_btn_pinterest.svg");
+}
+.raddit-icon {
+    background-image: url("https://media.asiaone.com/microsite/spf/imgs/social_btn_raddit.svg");
+}
+.telegram-icon {
+    background-image: url("https://media.asiaone.com/microsite/spf/imgs/social_btn_telegram.svg");
+}
+.twitter-icon {
+    background-image: url("https://media.asiaone.com/microsite/spf/imgs/social_btn_twitter.svg");
+}
+.whatsapp-icon {
+    background-image: url("https://media.asiaone.com/microsite/spf/imgs/social_btn_whatsapp.svg");
+}
+.more-icon {
+    background-image: url("https://media.asiaone.com/microsite/spf/imgs/social_btn_plus.svg");
+}
+.email-icon {
+    background-image: url("https://media.asiaone.com/microsite/spf/imgs/social_btn_email.svg");
+}
+.content p {
+    line-height: 1.6;
+    max-width: 600px;
+    font-weight: normal;
+    margin-bottom: 1.1em;
+    font-size: 1.1rem;
+    display: flex;
+    flex-direction: column
+}
+.bottom-section {
+    background-color: #FDB810;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 550px;
+    padding: 0 2rem;
+}
+.b-s-r {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    height: 100%;
+    gap: 2rem;
+}
+.phone-image-wrapper {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    position: relative;
+}
+.phone-image-wrapper .h5-title-img {
+    display: none;
+    max-width: 100%;
+    height: auto;
+}
+.phone-img {
+    max-width: 100%;
+    width: auto;
+    height: 500px;
+}
+.bottom-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: flex-start;
+}
+.bottom-text .title-img {
+    max-width: max-content;
+    height: 100%;
+    margin: 2rem 0;
+}
+.bottom-text .dot-list {
+    font-size: 1rem;
+    list-style: none;
+    max-width: 600px;
+}
+.dot-item {
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    font-weight: normal;
+    color: var(--text-black);
+}
+.quiz-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.quiz-container {
+    font-family: var(--font-family);
+    background-color: var(--bg-dark);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.quiz-wrapper {
+    background-image: url('https://media.asiaone.com/microsite/spf/imgs/img02.png?v1');
+    background-repeat: no-repeat;
+    background-position: left top;
+    background-size: 39%;
+    flex: 1;
+    min-height: 700px;
+}
+.quiz-wrapper-2 {
+    background-image: url('https://media.asiaone.com/microsite/spf/imgs/img03.png');
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: auto 90%;
+    flex: 1;
+    min-height: 700px;
+}
+.quiz-image-2 {
+    flex: 1;
+    margin-right: -4rem;
+}
+.quiz-image img,
+.quiz-image-2 img {
+    align-self: flex-end;
+    width: 100%;
+    display: block;
+}
+.quiz-image img {
+    height: 90%;
+}
+.quiz-content-wrapper,
+.quiz-content-wrapper-2 {
+    flex: 1;
+    margin-bottom: 35px;
+    display: flex;
+    justify-content: center;
+}
+.quiz-content-wrapper {
+    margin-left: 31%;
+}
+.quiz-content-wrapper-2 {
+    margin-right: 31%;
+}
+.quiz-content,
+.quiz-content-2 {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    font-size: 18px;
+    gap: 1rem;
+}
+.quiz-choose-title h2 {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--text-white);
+    margin: 10px 0;
+}
+.scenario {
+    color: var(--text-white);
+    margin-top: 2rem;
+    padding: 0rem 1.5rem 0 0;
+    border-radius: 8px;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+.quiz-content-2 .scenario {
+    padding: 0;
+    margin-top: 0;
+}
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.checkbox-wrapper {
+    display: flex;
+    position: relative;
+    cursor: pointer;
+}
+.custom-checkbox {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+.checkbox-icon {
+    display: block;
+    width: 33px;
+    height: 33px;
+    color: transparent;
+    transition: all 0.2s ease;
+    background-repeat: no-repeat;
+    background-image: url("https://media.asiaone.com/microsite/spf/imgs/radio_btn_normal.svg");
+}
+.custom-checkbox:checked+.checkbox-icon {
+    filter: invert(50%) sepia(64%) saturate(1541%) hue-rotate(1deg) brightness(104%) contrast(106%);
+}
+.checkbox-answer-text {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--text-white);
+    margin: auto 0 auto 10px;
+    max-width: 87%;
+}
+.feedback {
+    padding: 1rem 2rem;
+    border-radius: 20px;
+    display: none;
+    line-height: 1.2;
+    opacity: 0;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s allow-discrete;
+}
+.feedback.show {
+    display: block;
+    font-size: 18px;
+    color: var(--text-white);
+    font-weight: 500;
+    opacity: 1;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s allow-discrete;
+}
+.feedback a {
+  text-decoration: underline;
+  color: #FFF;
+}
+.feedback[data-type="correct"] {
+    background: var(--success-color);
+}
+.feedback[data-type="wrong"] {
+    background: var(--error-color);
+}
+.feedback ul {
+    padding-left: 4rem;
+    width: 88%;
+}
+.feedback ul li {
+    margin: 10px 0;
+}
+.text-test {
+    width: 300px;
+}
+.options-list {
+    list-style: none;
+    margin-top: 20px;
+}
+.options-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.number {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--bg-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+}
+@keyframes expandContent {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes slideUpLeft {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+@keyframes slideUpRight {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+.teatch-section-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+.teatch-container {
+    max-width: 600px;
+    margin: 24px 0;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 500;
+}
+.teatch-section-wrapper .teatch-container .fill-vw {
+    background-color: var(--light-blue);
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.blue-background-wrapper {
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+}
+.header-text {
+    padding: 0 20px;
+}
+.max-width {
+    max-width: 600px;
+    margin: 0 auto;
+}
+.warning-text {
+    font-weight: normal;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+.warning-note,
+.warning-note-bold {
+    font-weight: 600;
+    font-size: 17px;
+    margin: 20px 0;
+}
+.m-t-2 {
+    margin: 2rem 0 0 0;
+}
+.m-t-1 {
+    margin-top: 1rem;
+}
+.warning-note-bold {
+    width: 100%;
+    max-width: 790px;
+    font-size: 30px;
+    font-weight: 700;
+}
+.sms-gov-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 2rem;
+}
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+.teatch-container .police-image-wrapper {
+    width: 110%;
+    margin: 4rem 0;
+}
+.police-imgs {
+    position: relative;
+    max-width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 1.2rem;
+}
+.f-b img {
+    height: 241px;
+    width: auto;
+}
+.warning-list {
+    margin: 7px 0;
+    width: 100%;
+    max-width: 790px;
+}
+.warning-list li {
+    list-style: none;
+    position: relative;
+    padding-left: 15px;
+    margin-bottom: 15px;
+    font-weight: normal;
+    font-size: 1.1rem;
+}
+.warning-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    opacity: 0.8;
+    background: #FF6D00;
+}
+.warning-wrapper {
+    margin-bottom: 50px;
+}
+.warning-wrapper p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+.verify-section {
+    margin: 10px 0 30px 0px;
+}
+.verify-section p {
+    font-weight: normal;
+    font-size:1.1rem;
+}
+.bank-logos-root {
+    display: flex;
+    margin: 20px 0;
+    width: 100%;
+    align-items: center;
+    justify-content: space-around;
+}
+.bank-logos-root .bank-logos {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    max-width: 250px;
+    cursor: pointer;
+}
+.bank-logos-root .bank-logos.clicked img {
+    border: 5px solid #FF6D00;
+}
+.bank-logos .bank-logo-ocbc,
+.bank-logos .bank-logo-uob {
+    border-radius: 20px;
+    max-width: 100%;
+    height: auto;
+    box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+    -webkit-box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+    -webkit-box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+}
+.content-area {
+    height: 0;
+    overflow: hidden;
+    background-color: var(--bg-blue);
+    color: var(--text-white);
+    width: 100%;
+    border-radius: 20px;
+    transition: height 0.3s ease, padding 0.3s ease;
+}
+.content-area.active {
+    height: fit-content;
+    padding: 30px 20px;
+    margin-bottom: 40px;
+}
+.bank-text-header {
+    color: var(--text-white);
+}
+.bold-text,
+.bold-text-small {
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--text-black);
+    padding: 2rem 0;
+}
+.details-image-wrapper {
+    flex: 1;
+}
+.details-image-wrapper .img-chart {
+    max-width: 100%;
+    height: auto;
+}
+.image-quiz-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 3rem;
+}
+.image-quiz-wrapper {
+    max-width: 600px;
+}
+.image-quiz-wrapper .scenario {
+    color: var(--text-black);
+    font-size: 18px;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+.image-quiz-wrapper .scenario p {
+    font-size: 1.1rem;
+    font-weight:600;
+}
+.image-quiz-wrapper .scenario-title-wrapper h2 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 20px;
+}
+.image-quiz-wrapper .scenario-title-wrapper p {
+    font-weight: 500;
+    text-align: center;
+    font-style: italic;
+}
+.image-quiz-wrapper .image-options {
+    flex-direction: row;
+    margin-bottom: 30px;
+}
+.image-quiz-wrapper .image-options .custom-checkbox.focus+img {
+    border: 5px solid #FF6D00;
+}
+.image-option {
+    transition: all 0.2s ease;
+    flex: 1;
+}
+.message-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 11px;
+    box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+    -webkit-box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+    -webkit-box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+    -moz-box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.5);
+}
+.bold-title {
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    width: 100%;
+}
+.step-imgs-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.steps-title {
+    color: var(--text-white);
+    font-size: 30px;
+    font-weight: 700;
+}
+.steps-imgs-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 2rem;
+    flex: 1;
+}
+.savvy-quiz-container {
+    padding-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.savvy-quiz-container .quiz-wrapper {
+    max-width: 600px;
+    flex-direction: column;
+    max-height: none;
+    justify-content: center;
+    align-items: center;
+    background: none;
+    min-height: fit-content;
+}
+.savvy-quiz-container .quiz-wrapper .scenario-title-wrapper {
+    font-size: 25px;
+    white-space: nowrap;
+    font-weight: 700;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+.savvy-quiz-container .quiz-wrapper .quiz-choose-title {
+    align-self: flex-start;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    font-size: 20px;
+}
+/* .savvy-quiz-container .quiz-wrapper .quiz-choose-title h2 {
+    color: var(--bg-dark);
+    margin: 1rem 0;
+} */
+.savvy-quiz-container .quiz-wrapper .options {
+    align-self: flex-start;
+}
+.savvy-quiz-container .quiz-wrapper .options .checkbox-icon {
+    background-image: url('https://media.asiaone.com/microsite/spf/imgs/radio_btn_black.svg');
+}
+.savvy-quiz-container .quiz-wrapper .options .checkbox-answer-text {
+    color: var(--bg-dark);
+    font-size: 18px;
+    font-weight: 700;
+}
+.savvy-quiz-container .quiz-wrapper .feedback {
+    margin-top: 2.5rem;
+}
+.resources-header-wrapper {
+    position: relative;
+    padding-bottom: 2rem;
+    width: 100%;
+    height: 100%;
+    flex: 1;
+}
+.resources-header-wrapper picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.resources-header-wrapper picture img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 20px;
+}
+.cotent-section p {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+.warn-text {
+    margin-bottom: 20px;
+}
+.note-text-wrapper {
+    background-color: #D9D9D9;
+    padding: 20px;
+    border-radius: 4px;
+    height: 100%;
+}
+.note-text-wrapper .max-width {
+    padding: 1rem 0;
+}
+.note-text-wrapper .max-width p {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+}
+.footer-section {
+    flex: 1;
+    background-color: #001F58;
+    flex-direction: column;
+    color: var(--text-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 2rem;
+}
+.footer-section .logo-btn {
+    cursor: pointer;
+}
+.footer-section .footer-details {
+    max-width: 600px;
+}
+.item-center,
+.f-text {
+    line-height: 1.4;
+    text-align: center;
+}
+.f-text {
+    grid-column: span 8 / span 8;
+    display: grid;
+    width: 100%;
+    height: 100%;
+    grid-column-start: 3;
+}
+@media only screen and (min-width:1440px) {
+    .quiz-wrapper {
+        background-position: 0px -161px;
+    }
+}
+@media only screen and (min-width:1024px) and (max-width:1430.9px) {
+    .quiz-wrapper {
+        padding-top: 2rem;
+        min-height: 700px;
+        background-size: 500px auto;
+    }
+    .quiz-wrapper-2 {
+        background-size: 60% auto;
+    }
+}
+@media only screen and (min-width:768px) and (max-width:1023.9px) {
+    .quiz-wrapper {
+        background-size: 500px auto;
+    }
+    .quiz-wrapper .quiz-content,
+    .quiz-wrapper-2 .quiz-content-2 {
+        max-width: 400px;
+    }
+    .quiz-wrapper-2 {
+        background-size: 70% auto;
+    }
+    .quiz-wrapper .quiz-content .scenario {
+        margin-top: 2rem;
+    }
+    .phone-image-wrapper .phone-img {
+        max-width: 100%;
+        width: 100%;
+        height: auto;
+    }
+}
+@media only screen and (min-width:596px) and (max-width:767.9px) {
+    .quiz-wrapper {
+        background-size: 500px auto;
+    }
+    .quiz-wrapper .quiz-content,
+    .quiz-wrapper-2 .quiz-content-2 {
+        max-width: 400px;
+    }
+    .quiz-wrapper-2 {
+        background-size: 70% auto;
+    }
+    .savvy-quiz-container .quiz-wrapper .scenario-title-wrapper {
+        white-space: wrap;
+    }
+    .quiz-container .quiz-wrapper-2 .quiz-image-2 {
+        max-width: 380px;
+    }
+    .illustration,
+    .phone-image {
+        margin-top: 20px;
+    }
+    .teatch-section-wrapper .teatch-container .fill-vw {
+        padding: 0 30px;
+    }
+}
+@media only screen and (max-width:595.9px) {
+    .quiz-container {
+        max-height: none;
+        padding: 0 0 2rem;
+    }
+    .quiz-wrapper,
+    .quiz-wrapper-2 {
+        flex-direction: column;
+        gap: 0;
+        padding-top: 0;
+        background-position: center top;
+        background-attachment: scroll;
+        background-size: 100% auto;
+    }
+    .quiz-wrapper-2 {
+        background-image: url('https://media.asiaone.com/microsite/spf/imgs/img03_mobile.png');
+    }
+    .quiz-content-wrapper {
+        margin-top: 110%;
+        margin-bottom: 50px;
+    }
+    .quiz-content-wrapper-2 {
+        margin-top: 90%;
+    }
+    .quiz-content-wrapper,
+    .quiz-content-wrapper-2 {
+        justify-content: center;
+        align-items: center;
+        margin-right: 0px;
+        margin-left: 0px;
+        padding: 0 30px;
+    }
+    .quiz-content {
+        width: 100%;
+    }
+    .quiz-content .scenario {
+        margin-top: 0;
+        padding: 0;
+        font-size: 1.1rem;
+    }
+    .quiz-content-wrapper-2 .quiz-content-2 {
+        width: 100%;
+    }
+    .quiz-container .quiz-choose-title h2 {
+        font-size: 24px;
+    }
+    .quiz-content-2 .options .checkbox-answer-text {
+        max-width: 80%;
+        font-size: 21px;
+    }
+    .image-quiz-wrapper .scenario-title-wrapper {
+        text-align: left;
+        font-size: 19px;
+    }
+    .image-quiz-wrapper .feedback {
+        padding: 1rem 1.2rem;
+    }
+    .blue-background-wrapper {
+        padding: 0 30px;
+    }
+    .savvy-quiz-container .quiz-wrapper .scenario-title-wrapper {
+        margin-left: 0;
+        white-space: normal;
+        font-size: 28px;
+    }
+    .savvy-quiz-container .quiz-wrapper .quiz-choose-title h2 {
+        margin: 0 0 1rem 0;
+        font-size: 22px;
+    }
+    .savvy-quiz-container .quiz-wrapper .feedback {
+        padding: 1rem 1.2rem;
+        font-size: 16px;
+    }
+    .savvy-quiz-container .quiz-wrapper .feedback ul {
+        padding-left: 1.5rem;
+        width: 99%;
+    }
+    .bottom-section .b-s-r {
+        flex-direction: column;
+        align-items: center;
+    }
+    .teatch-container .police-image-wrapper {
+        justify-content: unset;
+        align-items: unset;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        margin: 2rem 0;
+    }
+    .police-imgs {
+        justify-content: unset;
+        padding: 0 15px;
+    }
+    .f-b {
+        display: contents;
+    }
+    .blue-background-wrapper .header-text {
+        padding: 0;
+    }
+    .blue-background-wrapper .header-text p {
+        font-size: 1.1rem;
+    }
+    .police-image-wrapper::-webkit-scrollbar {
+        display: none;
+    }
+    .bottom-section {
+        flex-direction: column;
+        gap: unset;
+        justify-content: center;
+    }
+    .bottom-section .b-s-r {
+        margin-top: 3rem;
+    }
+    .bottom-section .phone-image-wrapper {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex: unset;
+        max-width: 300px;
+    }
+    .bottom-section .phone-image-wrapper .phone-img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        max-width: none;
+        margin-top: 20px;
+        margin: 0;
+        margin-top: 20px;
+    }
+    .bottom-section .bottom-text {
+        margin-top: unset;
+        padding-top: 20px;
+        margin: unset;
+        flex: unset;
+    }
+    .bottom-text .title-img {
+        display: none;
+    }
+    .h5-title-img {
+        display: block !important;
+        margin-bottom: 20px;
+    }
+    .dot-item {
+        text-align: left;
+    }
+    .teatch-container {
+        padding: 30px;
+        width: 100%;
+    }
+    .warning-note {
+        margin: unset;
+    }
+    .bank-logos .bank-logo-ocbc,
+    .bank-logos .bank-logo-uob {
+        width: 150px;
+        height: 150px;
+    }
+    .content-area.active {
+        height: fit-content;
+    }
+    .content-area.active p {
+        font-size: 16px;
+    }
+    .savvy-quiz-container .quiz-wrapper {
+        padding: 0 30px;
+    }
+    .savvy-quiz-container .quiz-wrapper .options .checkbox-icon {
+        width: 39px;
+        height: 33px;
+    }
+    .middle-section {
+        margin: 50px auto;
+    }
+    .middle-section .content {
+        padding: 0 30px;
+        width: 100%;
+    }
+    .resources-header-wrapper picture img {
+        border-radius: 0;
+    }
+    .cotent-section,
+    .warning-wrapper {
+        padding: 0 30px;
+    }
+    .warning-note {
+        margin: 10px 0 30px 0;
+        padding: 0 30px;
+    }
+    .warning-list {
+        margin: 10px 0;
+    }
+    .f-text {
+        grid-column: span 12 / span 12;
+    }
+    .max-width .warning-note {
+        padding: 0 30px;
+    }
+    .max-width .warning-list {
+        padding: 0 30px;
+    }
+    .note-text-wrapper {
+        padding: 20px 30px;
+    }
+}
+</style>
+<div class="page-container">
+    <div class="top-section">
+        <picture><source media="(max-width:595.9px)" srcset="https://media.asiaone.com/microsite/spf/imgs/masthead_mobile.png"><img class="banner-img" alt="SPF government official impersonation scam (change from guard against govt official impersonation scam)" src="https://media.asiaone.com/microsite/spf/imgs/masthead_desktop.png"></picture>
+    </div>
+    <section class="middle-section">
+        <div class="social-links">
+            <div class="facebook-icon" onclick="shareToSocialMedia(&apos;facebook&apos;)">
+                &nbsp;
+            </div>
+            <div class="twitter-icon" onclick="shareToSocialMedia(&apos;twitter&apos;)">
+                &nbsp;
+            </div>
+            <div class="telegram-icon" onclick="shareToSocialMedia(&apos;telegram&apos;)">
+                &nbsp;
+            </div>
+            <div class="whatsapp-icon" onclick="shareToSocialMedia(&apos;whatsapp&apos;)">
+                &nbsp;
+            </div>
+            <div class="raddit-icon" onclick="shareToSocialMedia(&apos;reddit&apos;)">
+                &nbsp;
+            </div>
+            <div class="more-icons-container">
+                <div class="more-icon">
+                    &nbsp;
+                </div>
+                <div class="more-icons-expand-container">
+                    <div class="pinterest-icon" onclick="shareToSocialMedia(&apos;pinterest&apos;)">
+                        &nbsp;
+                    </div>
+                    <div class="linkedin-icon" onclick="shareToSocialMedia(&apos;linkedin&apos;)">
+                        &nbsp;
+                    </div>
+                    <div class="facebook-msg-icon" onclick="shareToSocialMedia(&apos;messenger&apos;)">
+                        &nbsp;
+                    </div>
+                    <div class="email-icon" onclick="shareToSocialMedia(&apos;email&apos;)">
+                        &nbsp;
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content">
+            <p>
+                “It’s for home renovations; I need money to pay the contractor,” a bank customer hastily explained to the banking officer at UOB’s Jem branch.
+            </p>
+            <p>
+                He had maxed out on cash withdrawals via the ATM before speaking to the banking officer over the counter, wanting to withdraw another $20,000 in cash.
+            </p>
+            <p>
+                But something was off –&nbsp;the staff sensed his unease and noted that it was unusual for contractors to ask to be paid in cash.
+            </p>
+            <p>
+                To avoid alarming the customer, the officer casually enquired about the home renovation plans he mentioned. When the customer was unable to relay a coherent story, or even the contractor company’s name, the staff raised their suspicions to Mayrick Lee, Deputy Branch Manager of UOB’s Jem Branch.
+            </p>
+            <p>
+                After some probing, the customer finally revealed that he was contacted by a ‘friend’ in dire need of assistance after being detained at ‘Singapore customs’. He had even been contacted by a ‘lawyer’ and ‘Chinese official’, who instructed him to transfer money to a ‘Chinese embassy’.
+            </p>
+            <p>
+                Lee had intervened and stopped the transfer just in time, after successfully convincing the customer that they were the target of a government official impersonation scam.
+            </p>
+            <p>
+                Unfortunately, many victims have not been this fortunate. In 2023, at least $92.5 million was lost to scammers impersonating as government officials according to the Annual Scams and Cybercrime Brief 2023, a significant portion of the $651.8 million total that was lost to scams last year.
+            </p>
+            <p>
+                Relative to other scam types, such as investment and job scams, reported numbers show that government official impersonation scams saw the highest average losses at about $ $103,657 per case.
+            </p>
+        </div>
+    </section>
+    <div class="bottom-section">
+        <div class="b-s-r">
+            <div class="phone-image-wrapper">
+                <img class="h5-title-img" src="https://media.asiaone.com/microsite/spf/imgs/img01_text.png" alt="Think you can outsmart scammers?" width="482" height="161"> <img class="phone-img" src="https://media.asiaone.com/microsite/spf/imgs/img01.png" alt="Scam text message" width="638" height="735">
+            </div>
+            <div class="bottom-text">
+                <img class="title-img" src="https://media.asiaone.com/microsite/spf/imgs/img01_text.png" alt="Think you can outsmart scammers?" width="482" height="161">
+                <ul class="dot-list">
+                    <li class="dot-item">
+                        A lot of us think that&nbsp;we’ve seen it all, and that we are probably too savvy to fall for a scam.
+                    </li>
+                    <li class="dot-item">
+                        However, scammers are evolving their tricks to try to evoke strong emotions in their approach. They use manipulative, social engineering tactics to coerce you to&nbsp;comply with their schemes.
+                    </li>
+                    <li class="dot-item">
+                        This is further exacerbated when scammers exploit public trust in figures of authority, such as government officials.
+                    </li>
+                    <li class="dot-item">
+                        “We tend to trust authority figures. In Singapore, as a high-trust society, when we receive a call from someone claiming to be from government agency, we might put some importance to such a call or such a message,” Joel Ong, Psychologist, Scam Public Education Office, Singapore Police Force (SPF), tells AsiaOne.&nbsp;
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="quiz-section">
+        <div class="quiz-container">
+            <div class="quiz-wrapper">
+                <div class="quiz-content-wrapper">
+                    <div class="quiz-content">
+                        <div class="scenario">
+                            Scammers may also be persistent in trying to get through to you. Try this exercise to see how scammers might get you to believe their schemes.
+                        </div>
+                        <div class="scenario">
+                            Your phone rings. You pick up and hear an automated voice system informing you of unauthorised transactions detected on your bank account and requiring verification if you made those transactions. You are given the option to speak to bank operator by pressing 1.
+                        </div>
+                        <div class="quiz-choose-title">
+                            <h2>
+                                What is your response?
+                            </h2>
+                        </div>
+                        <div class="options">
+                            <label class="checkbox-wrapper"><input class="custom-checkbox" name="q1" type="checkbox" value="press1"> </label><b style="display:none;"><label class="checkbox-wrapper"><span class="checkbox-icon"><strong>q</strong></span></label></b><label class="checkbox-wrapper"><span class="checkbox-icon"> </span><span class="checkbox-answer-text">Press 1</span> <input class="custom-checkbox" name="q1" type="checkbox" value="hangup"> </label><b style="display:none;"><label class="checkbox-wrapper"><span class="checkbox-icon"><strong>q</strong></span></label></b><label class="checkbox-wrapper"><span class="checkbox-icon"> </span><span class="checkbox-answer-text">Hang up the phone</span></label>
+                        </div>
+                        <div class="feedback" id="feedback1">
+                            &nbsp;
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="quiz-container">
+            <div class="quiz-wrapper-2">
+                <div class="quiz-content-wrapper-2">
+                    <div class="quiz-content-2">
+                        <div class="scenario">
+                            The caller says he is a cop – he calls you by your full name, and says you are being investigated for criminal activities. He urges you to act quickly.
+                        </div>
+                        <div class="quiz-choose-title">
+                            <h2>
+                                What is your response?
+                            </h2>
+                        </div>
+                        <div class="options">
+                            <label class="checkbox-wrapper"><input class="custom-checkbox" name="q2" type="checkbox" value="innocent"> </label><b style="display:none;"><label class="checkbox-wrapper"><span class="checkbox-icon"><strong>q</strong></span></label></b><label class="checkbox-wrapper"><span class="checkbox-icon"> </span><span class="checkbox-answer-text">“What? But I’m innocent!”</span> <input class="custom-checkbox" name="q2" type="checkbox" value="verify"> </label><b style="display:none;"><label class="checkbox-wrapper"><span class="checkbox-icon"><strong>q</strong></span></label></b><label class="checkbox-wrapper"><span class="checkbox-icon"> </span><span class="checkbox-answer-text">Verify his credentials.</span> <input class="custom-checkbox" name="q2" type="checkbox" value="put_down"> </label><b style="display:none;"><label class="checkbox-wrapper"><span class="checkbox-icon"><strong>q</strong></span></label></b><label class="checkbox-wrapper"><span class="checkbox-icon"> </span><span class="checkbox-answer-text">Put down the phone.</span> <input class="custom-checkbox" name="q2" type="checkbox" value="police_station"> </label><b style="display:none;"><label class="checkbox-wrapper"><span class="checkbox-icon"><strong>q</strong></span></label></b><label class="checkbox-wrapper"><span class="checkbox-icon"> </span><span class="checkbox-answer-text">Go to your nearest police station to check his claims.</span></label>
+                        </div>
+                        <div class="feedback" id="feedback2">
+                            &nbsp;
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="teatch-section-wrapper">
+        <div class="teatch-container">
+            <p class="warning-text">
+                In government official impersonation scams, victims may be deceived with the use of fake documentation, fake police warrant cards, and posing against a backdrop with the government agency’s logo.
+            </p>
+            <div class="police-image-wrapper">
+                <div class="police-imgs">
+                    <div class="f-b">
+                        <img class="police-c" src="https://media.asiaone.com/microsite/spf/imgs/img04c.png" alt="" width="237" height="388">
+                    </div>
+                    <div class="f-b">
+                        <img class="police-d" src="https://media.asiaone.com/microsite/spf/imgs/img04b.png" alt="" width="364" height="241">
+                    </div>
+                    <div class="f-b">
+                        <img class="police-a" src="https://media.asiaone.com/microsite/spf/imgs/img04a.png" alt="" width="220" height="366">
+                    </div>
+                </div>
+            </div>
+            <p class="warning-text">
+                Remember, Police officers will never ask you to do the following through text messages or via phone calls:
+            </p>
+            <ul class="warning-list">
+                <li>
+                    Transfer money to the Police or to bank accounts, or mobile numbers linked to bank accounts;
+                </li>
+                <li>
+                    Request for your banking, SingPass or CPF related information;
+                </li>
+                <li>
+                    Click on links that lead to bank websites;
+                </li>
+                <li>
+                    Install apps outside of official app stores
+                </li>
+            </ul>
+            <div class="verify-section">
+                <p>
+                    If you encounter such scenarios – stop and check.
+                </p>
+                <p>
+                    <br>
+                    If you are unsure if something is a scam, call the 24/7 ScamShield Helpline (1799) or check with the chatbot on the ScamShield website. You can also use the ScamShield app to check if a suspicious message, link, or number is likely a scam.
+                </p>
+                <p>
+                    For government SMSes, individuals can use this tool available on <a href="http://sms.gov.sg/" target="_blank">gov.sg SMS Sender ID</a>: <a href="https://www.sms.gov.sg/check" target="_blank">www.sms.gov.sg/check</a>&nbsp;to check the legitimacy of the message.
+                </p>
+                <p>
+                    If someone has contacted you claiming to be a police officer, directly contact the SPF Division’s Investigation Branch Hotlines available at <a href="https://www.police.gov.sg/contact-us" target="_blank" title="www.police.gov.sg/contact-us">www.police.gov.sg/contact-us</a> to verify.
+                </p>
+            </div>
+            <div class="fill-vw">
+                <div class="blue-background-wrapper">
+                    <div class="header-text">
+                        <p>
+                            Often, scammers may first pose as banking officers attempting to help you navigate through suspicious transactions that have occurred from your bank account or on your credit card.
+                        </p>
+                        <p>
+                            However, we wondered – is this something that the bank might do from time to time? We speak to the anti-fraud teams at OCBC and UOB to hear what the banks have to say. Click on the logo to view their responses:
+                        </p>
+                    </div>
+                    <div class="bank-logos-root">
+                        <div class="bank-logos" onclick="toggleContent(0)">
+                            <img class="bank-logo-ocbc" src="https://media.asiaone.com/microsite/spf/imgs/btn_ocbc.png" alt="" width="250" height="250">
+                        </div>
+                        <div class="bank-logos" onclick="toggleContent(1)">
+                            <img class="bank-logo-uob" src="https://media.asiaone.com/microsite/spf/imgs/btn_uob.png" alt="" width="250" height="250">
+                        </div>
+                    </div>
+                    <div class="content-area" id="content-area">
+                        &nbsp;
+                    </div>
+                    <div class="bold-text">
+                        Here are some things banks may or may not do over phone calls or text messages&nbsp;- and how you can differentiate between the real thing or a scam:
+                    </div>
+                    <div class="details-image-wrapper">
+                        <img class="img-chart" src="https://media.asiaone.com/microsite/spf/imgs/img05_chart.png?1" alt="" width="1800" height="4935">
+                    </div>
+                    <div class="image-quiz-container">
+                        <div class="image-quiz-wrapper">
+                            <div class="scenario">
+                                <p>
+                                    In some instances, the scammers send phishing messages, emails or documents via text or WhatsApp impersonating government agencies such as CPF board, LTA/One Motoring, Singapore Customs or IRAS.
+                                </p>
+                                <p>
+                                    Read the images below - one is a real message from a government agency, while the other is a scam. Can you identify the scam message?
+                                </p>
+                            </div>
+                            <div class="scenario-title-wrapper">
+                                <h2>
+                                    Can you identify the real government official message?
+                                </h2>
+                                <p>
+                                    Click on the image to select your answer
+                                </p>
+                            </div>
+                            <div class="options image-options">
+                                <label class="checkbox-wrapper image-option"><input class="custom-checkbox" name="q3" type="checkbox" value="left"> <img class="message-img" src="https://media.asiaone.com/microsite/spf/imgs/img06a.png" alt="Left message" width="294" height="485"> <input class="custom-checkbox" name="q3" type="checkbox" value="right"> <img class="message-img" src="https://media.asiaone.com/microsite/spf/imgs/img06b.png" alt="Right message" width="294" height="485"></label>
+                            </div>
+                            <div class="feedback" id="feedback3">
+                                &nbsp;
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="sms-gov-section">
+                <img src="https://media.asiaone.com/microsite/spf/imgs/img07a.png" alt="Phone with gov.sg sender ID" loading="lazy" width="600" height="404"> <img src="https://media.asiaone.com/microsite/spf/imgs/img07b.png" alt="" width="600" height="405"> <img src="https://media.asiaone.com/microsite/spf/imgs/img07c.png?1" alt="" width="600" height="405"> <img class="f-left" src="https://media.asiaone.com/microsite/spf/imgs/img07d.png" alt="" width="600" height="542">
+            </div>
+        </div>
+    </div>
+    <div class="max-width">
+        <div class="warning-note m-t-1">
+            Always check directly with the agency if you are unsure if what you have received is real or call the 24/7 ScamShield helpline at 1799 to check.&nbsp;
+        </div>
+        <div class="warning-note m-t-1">
+            Remember, Police officers will never ask you to do the following through text messages or&nbsp;via phone calls:
+        </div>
+        <ul class="warning-list">
+            <li>
+                Transfer money to the Police or to bank accounts, or mobile numbers linked to bank accounts;
+            </li>
+            <li>
+                Request for your banking, SingPass or CPF related information;
+            </li>
+            <li>
+                Click on links that lead to bank websites;
+            </li>
+            <li>
+                Install apps outside of official app stores
+            </li>
+        </ul>
+    </div>
+    <div class="step-imgs-wrapper">
+        <picture><source media="(max-width:650px)" srcset="https://media.asiaone.com/microsite/spf/imgs/img08_add_check_tell_mobile.png"><img alt="" src="https://media.asiaone.com/microsite/spf/imgs/img08_add_check_tell.png"></picture>
+    </div>
+    <div class="savvy-quiz-container">
+        <div class="quiz-wrapper">
+            <div class="scenario-title-wrapper">
+                Try out this exercise to test your savviness!
+            </div>
+            <div class="quiz-choose-title">
+                What should you ADD to stay safe from scams?
+            </div>
+            <div class="options">
+                <label class="checkbox-wrapper"><input class="custom-checkbox" name="q4" type="checkbox" value="scamShield"> </label><b style="display:none;"><label class="checkbox-wrapper"><span class="checkbox-icon"><strong>q</strong></span></label></b><label class="checkbox-wrapper"><span class="checkbox-icon"> </span><span class="checkbox-answer-text">ScamShield app </span><input class="custom-checkbox" name="q4" type="checkbox" value="lock"> </label><b style="display:none;"><label class="checkbox-wrapper"><span class="checkbox-icon"><strong>q</strong></span></label></b><label class="checkbox-wrapper"><span class="checkbox-icon"> </span><span class="checkbox-answer-text">Money Lock to your bank accounts </span><input class="custom-checkbox" name="q4" type="checkbox" value="block"> </label><b style="display:none;"><label class="checkbox-wrapper"><span class="checkbox-icon"><strong>q</strong></span></label></b><label class="checkbox-wrapper"><span class="checkbox-icon"> </span><span class="checkbox-answer-text">International Call Blocking </span><input class="custom-checkbox" name="q4" type="checkbox" value="all"> </label><b style="display:none;"><label class="checkbox-wrapper"><span class="checkbox-icon"><strong>q</strong></span></label></b><label class="checkbox-wrapper"><span class="checkbox-icon"> </span><span class="checkbox-answer-text">All of the above</span></label>
+            </div>
+            <div class="feedback" id="feedback4">
+                &nbsp;
+            </div>
+        </div>
+    </div>
+    <div class="resources-header-wrapper max-width">
+        <picture><source media="(max-width:650px)" srcset="https://media.asiaone.com/microsite/spf/imgs/img09_mobile.png"><img alt="" src="https://media.asiaone.com/microsite/spf/imgs/img09.png"></picture>
+    </div>
+    <div class="cotent-section max-width">
+        <p class="warn-text">
+            Remember: never share personal information such as SingPass, banking, One-Time Passwords (OTPs), messaging and social media account passwords with anyone.
+        </p>
+        <p>
+            Did you know?
+        </p>
+        <p>
+            The WhatsApp screen-sharing function is useful but can be exploited by scammers to record what you might type and steal passwords or personal details.
+        </p>
+        <p>
+            Lastly, TELL - warn your friends and family about this encounter, and report the suspicious accounts.
+        </p>
+        <p>
+            If you think your banking details have been compromised, call your bank immediately and make a police report.
+        </p>
+    </div>
+    <div class="max-width warning-wrapper">
+        <div class="warning-note-bold">
+            Can scam victims find support?
+        </div>
+        <p>
+            If you have fallen prey to a scam, stay calm and report it to the authorities as soon as possible.
+        </p>
+        <p>
+            Call the bank to activate the kill-switch on your bank account(s) to prevent further outflow of money from your bank account and file a police report to report the scam.
+        </p>
+        <p>
+            “What we hope for is for the customer to [report the scam to banks] as quickly as possible, because if you drag it out even for one or two days, funds get moved, and it becomes extremely difficult for banks to recover the losses,” said Chua.
+        </p>
+        <p>
+            “While UOB continually steps up anti-scam measures to protect and support unfortunate scam victims, consumers themselves play an important part in the ecosystem of defence. We strongly encourage our customers to keep up with good security practices to protect themselves as it is key that all of us continue to be vigilant and take collective responsibility against scams,” said Leong.
+        </p>
+    </div>
+    <div class="note-text-wrapper">
+        <div class="max-width">
+            <p>
+                The SPF&nbsp;Anti-Scam Resource Guide is also available online in four different languages. Visit <a href="https://go.gov.sg/spf-scamresources" target="_blank">go.gov.sg/spf-scamresources</a>
+            </p>
+            <p>
+                It includes frequently asked questions relating to investigations into scam cases and provides the list of available avenues of support in the community for victims.
+            </p>
+        </div>
+    </div>
+</div>
+<div class="footer-section">
+    <div class="item-center">
+        THIS ARTICLE WAS WRITTEN IN PARTNERSHIP WITH
+    </div>
+    <a class="logo-btn" href="https://www.police.gov.sg/" target="_blank"><img src="https://media.asiaone.com/microsite/spf/imgs/spf_credit_logo.png" alt="Singapore Police Force Logo" width="250" height="100"></a>
+    <div class="footer-details">
+        <div class="f-text">
+            PRODUCED BY: Kimi Ang, Lynette Phua, Lavinna Kaur, Lucy Shuai, Tony Bo, Liu Ying, Desmond Chua, CJ Foo, Deborah Tan, Jia Jun Tan
+        </div>
+        <div class="f-text">
+            PHOTO CREDITS: Singapore Police Force, Open Government Products
+        </div>
+    </div>
+</div>
+<script>
+    const bankContentData = [
+        {
+            content: "
+<p>
+    “It’s possible”, said Beaver Chua, OCBC’s Head of Anti-Fraud.
+</p>
+<p>
+    However, he suggests the first question you should ask yourself is whether you have made any transactions lately, and if you have an existing account with the bank.
+</p>
+<p>
+    If banks are initiating the call, you should not be asked about your name and identity.
+</p>
+<p>
+    “Ask them, ‘what’s my name’? If they can’t tell you, obviously [the call] is not from the bank,” said Chua.
+</p>
+<p>
+    Banks should also never call you from a mobile phone number.
+</p>
+<p>
+    If you would like to verify the callers’ identity, you can initiate a call back to the bank’s official hotline.
+</p>
+<p>
+    They should also never transfer you to a police or government official – there is no means to do so.
+</p>
+"
+        },
+        {
+            content: "
+<p>
+    &ldquo;Bank officers may contact customers to verify their transactions and ask for a combination of multiple security and dynamic information to ensure that they are speaking to the rightful account or card holder,&ldquo; said Steven Leong, Head of Fraud Risk Management at UOB.
+</p>
+<p>
+    This approach is in line with industry standards, he confirmed.
+</p>
+<p>
+    However, the bank officer will never ask for sensitive customer information such as login usernames and passwords, PIN numbers, credit and debit Card Verification Values (CVV) and OTP.
+</p>
+<p>
+    &ldquo;When in doubt, we strongly encourage customers to call our dedicated 24/7 fraud hotline (6255 0160) or speak to a trusted family member before making any decisions or acting on instructions,&ldquo; cautioned Leong, adding that customers should not respond to phone calls asking for approval on transactions or disclose bank login details to anyone.
+</p>
+"
+        }
+    ];
+    function toggleContent(index) {
+        const contentArea = document.getElementById('content-area');
+        contentArea.innerHTML = `${bankContentData[index].content}`;
+        contentArea.classList.add('active');
+        const bankDiv = document.getElementsByClassName("bank-logos");
+        if (bankDiv.length) {
+            for (let i = 0; i < bankDiv.length; i++) {
+                bankDiv[i].classList.remove("clicked")
+            }
+            bankDiv[index]?.classList.add("clicked")
+        }
+    }
+    class QuizManager {
+        constructor() {
+            this.initializeQuestions();
+            this.bindEvents();
+        }
+        initializeQuestions() {
+            this.questions = [
+                {
+                    name: 'q1',
+                    options: {
+                        press1: {
+                            feedback: "Think about it: you are likely dealing with scammers - the bank should never initiate an automated call.",
+                            type: "wrong"
+                        },
+                        hangup: {
+                            feedback: "
+<p>
+    Good course of action.
+</p>
+<p>
+    If you are unsure if the bank or government agency is trying to reach you, you can initiate a call to the bank’s or government agency’s official hotline or website directly.
+</p>
+<p>
+    For the sake of this roleplay exercise, let’s assume that the caller still manages to get through to you.
+</p>
+",
+                            type: "correct"
+                        }
+                    }
+                },
+                {
+                    name: 'q2',
+                    options: {
+                        innocent: {
+                            feedback: "
+<p>
+    <b>What could happen next: &nbsp;</b>The caller senses your panic. He sends you a message on WhatsApp to show his credentials – a batch, a ‘warrant card’, and documents detailing your ‘case’.
+</p>
+<p>
+    Act with caution – scammers feed on your fear.
+</p>
+",
+                            type: "wrong"
+                        },
+                        verify: {
+                            feedback: "
+<p>
+    <b>What could happen next:&nbsp;</b>The caller is determined to persuade you. He sends you a message on WhatsApp to show his credentials – a batch, a ‘warrant card’, and documents detailing your ‘case’.
+</p>
+<p>
+    Act with caution – scammers are evolving with tactics and fake documentation.
+</p>
+",
+                            type: "wrong"
+                        },
+                        put_down: {
+                            feedback: "
+<p>
+    <b>What could happen next:&nbsp;</b>The caller is determined to persuade you. He sends you a message on WhatsApp to show his credentials – a batch, a ‘warrant card’, and documents detailing your ‘case’.
+</p>
+<p>
+    Act with caution – scammers are evolving with tactics and fake documentation.
+</p>
+",
+                            type: "wrong"
+                        },
+                        police_station: {
+                            feedback: "
+<p>
+    Good course of action.
+</p>
+<p>
+    Alternatively, you may also dial the ScamShield helpline (1799) or check with the ScamShield app to verify the legitimacy of phone numbers and messages.
+</p>
+",
+                            type: "correct"
+                        },
+                    }
+                },
+                {
+                    name: 'q3',
+                    options: {
+                        left: {
+                                        feedback: "
+<p>
+    This is the real text message.
+</p>
+<p>
+    Real government messages are sent within a single conversation with the <a href='http://go.gov.sg/' target='_blank'>‘gov.sg’</a> sender ID. Read on to find out more about how to identify if your message is from an authentic source.
+</p>
+",
+                            type: "correct"
+                        },
+                        right: {
+                            feedback: "
+<p>
+    This is a fake. From July 1, SMSes sent by government agencies will be from <a href='http://gov.sg/' target='_blank'>gov.sg</a> instead of individual government agencies, like CPF. The only exception will be text messages from the Defence and Home Affairs ministries. Read on to find out more about how to identify if your message is from an authentic source.
+</p>
+",
+                            type: "wrong"
+                        }
+                    }
+                }, {
+                    name: 'q4',
+                    options: {
+                        scamShield: {
+                            feedback: "
+<p>
+    The ScamShield app will help block scam calls and filter scam SMSes. Stay cautious when interacting with messages from unknown persons.
+</p>
+<br>
+<p>
+    On top of that, to secure your devices and online accounts, consider adding: 
+</p>
+<ul>
+    <li>
+        Privacy settings to your messaging apps and social media accounts.
+    </li>
+    <li>
+        Anti-virus app to your devices – Refer to the Cybersecurity Agency of Singapore’s recommended Security Apps here: <a href='https://go.gov.sg/antivirusapps' target='_blank'>go.gov.sg/antivirusapps</a>.
+    </li>
+    <li>
+        Money Lock to your bank accounts to further secure a portion of your savings.
+    </li>
+    <li>
+        International Call Blocking option to your mobile account(s).
+    </li>
+    <li>
+        Set a CPF withdrawal lock/daily withdrawal limit.
+    </li>
+    <li>
+        Set transaction limits to bank accounts.
+    </li>
+    <li>
+        Two or multi-FA for your online accounts.
+    </li>
+</ul>
+",
+                            type: "wrong"
+                        },
+                        lock: {
+                            feedback: "
+<p>
+    Using <a href='https://www.moneysense.gov.sg/scams/moneylock/' target='_blank'>Money Lock</a>, you can further secure a portion of your savings in your bank accounts. Stay cautious when transacting online.
+</p>
+<p>
+    On top of that, to secure your devices and online accounts, consider adding:
+</p>
+<ul>
+    <li>
+        ScamShield app to block scam calls and detect scam SMSes from known blacklisted numbers.
+    </li>
+    <li>
+        Privacy settings to your messaging apps and social media accounts.
+    </li>
+    <li>
+        Anti-virus app to your devices – Refer to the Cybersecurity Agency of Singapore’s recommended Security Apps here: <a href='https://go.gov.sg/antivirusapps'>go.gov.sg/antivirusapps</a>.
+    </li>
+    <li>
+        International Call Blocking option to your mobile account(s).
+    </li>
+    <li>
+        Set a CPF withdrawal lock/daily withdrawal limit.
+    </li>
+    <li>
+        Set transaction limits to bank accounts and add two or multi-FA for your online accounts.
+    </li>
+</ul>
+ ",
+                            type: "wrong"
+                        },
+                        block: {
+                            feedback: "
+<p>
+    International Call Blocking option will restrict calls to your mobile account(s). However, stay cautious as scammers may also target you on messaging apps like WhatsApp.
+</p>
+<br>
+<p>
+    On top of that, to secure your devices and online accounts, consider adding:
+</p>
+<ul>
+    <li>
+        ScamShield app to block scam calls and detect scam SMSes from known blacklisted numbers.
+    </li>
+    <li>
+        Privacy settings to your messaging apps and social media accounts.
+    </li>
+    <li>
+        Anti-virus app to your devices – Refer to the Cybersecurity Agency of Singapore’s recommended Security Apps here: <a href=' https://go.gov.sg/antivirusapps'> go.gov.sg/antivirusapps</a>.
+    </li>
+    <li>
+        Money Lock to your bank accounts to further secure a portion of your savings.
+    </li>
+    <li>
+        International Call Blocking option to your mobile account(s).
+    </li>
+    <li>
+        Set a CPF withdrawal lock/daily withdrawal limit.
+    </li>
+    <li>
+        Set transaction limits to bank accounts.
+    </li>
+    <li>
+        Two or multi-FA for your online accounts.
+    </li>
+</ul>
+",
+                            type: "wrong"
+                        },
+                        all: {
+                            feedback: "
+<p>
+    Yes, all of the above will help you secure your devices and online accounts, by doing the following: 
+</p>
+<ul>
+    <li>
+        ScamShield app to block scam calls and detect scam SMSes from known blacklisted numbers.
+    </li>
+    <li>
+        Money Lock to your bank accounts to further secure a portion of your savings.
+    </li>
+    <li>
+        International Call Blocking option will restrict calls to your mobile account(s).
+    </li>
+</ul>
+<p>
+    On top of that, to secure your devices and online accounts, consider adding:
+</p>
+<ul>
+    <li>
+        Privacy settings to your messaging apps and social media accounts. 
+    </li>
+    <li>
+        Anti-virus app to your devices – Refer to the Cybersecurity Agency of Singapore’s recommended Security Apps here: <a href=' https://go.gov.sg/antivirusapps'>go.gov.sg/antivirusapps</a>.
+    </li>
+    <li>
+        Set a CPF withdrawal lock/daily withdrawal limit
+    </li>
+    <li>
+        Two or multi-FA for your online accounts.
+    </li>
+</ul>
+",
+                            type: "correct"
+                        },
+                    }
+                },
+            ];
+        }
+        bindEvents() {
+            document.querySelectorAll('.custom-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => this.handleCheckboxSelect(e));
+            });
+        }
+        handleCheckboxSelect(event) {
+            const questionName = event.target.name;
+            const selectedValue = event.target.value;
+            const questionGroup = document.querySelectorAll(`input[name="${questionName}"]`);
+            const feedback = document.getElementById(`feedback${questionName.slice(1)}`);
+            const question = this.questions.find(q => q.name === questionName);
+            const option = question.options[selectedValue];
+            questionGroup.forEach(checkbox => {
+                if (checkbox !== event.target) {
+                    checkbox.checked = false;
+                }
+                checkbox.classList.remove('focus')
+            });
+            feedback.className = 'feedback';
+            if (event.target.checked) {
+                feedback.innerHTML = option.feedback;
+                feedback.setAttribute('data-type', option.type);
+                feedback.classList.add('feedback', 'show');
+                const input = event.target;
+                input.classList.add('focus')
+            }
+        }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        new QuizManager();
+    });
+    const mediaList = {
+        facebook: {
+            source: "facebook",
+            medium: "social-media",
+            campaign: "addtoany"
+        },
+        messenger: {
+            source: "messenger",
+            medium: "email",
+            campaign: "addtoany",
+        },
+        telegram: {
+            source: "telegram",
+            medium: "social-media",
+            campaign: "addtoany",
+        },
+        whatsapp: {
+            source: "whatsapp",
+            medium: "social-media",
+            campaign: "addtoany",
+        },
+        reddit: {
+            source: "reddit",
+            medium: "social-media",
+            campaign: "addtoany",
+        },
+        linkedin: {
+            source: "linkedin",
+            medium: "email",
+            campaign: "addtoany",
+        },
+        pinterest: {
+            source: "reddit",
+            medium: "email",
+            campaign: "addtoany",
+        },
+        twitter: {
+            source: "twitter",
+            medium: "social-media",
+            campaign: "addtoany",
+        },
+        email: {
+            source: "email",
+            medium: "email",
+            campaign: "addtoany",
+        }
+    }
+    function buildTrackingUrl(params) {
+        const baseUrl = params.url;
+        const queryParams = new URLSearchParams({
+            utm_source: params.source || '',
+            utm_medium: params.medium || '',
+            utm_campaign: params.campaign || ''
+        });
+        return `${baseUrl}?${queryParams.toString()}`;
+    }
+    function shareToSocialMedia(key) {
+        const targetItemdate = mediaList[key]
+        const shareDate = {
+            url: window.location.href,
+            tracking: true,
+            source: targetItemdate.source,
+            medium: targetItemdate.medium,
+            campaign: targetItemdate.campaign
+        }
+        const title = document.title;
+        const trackingUrl = buildTrackingUrl(shareDate);
+        const description = document.querySelector('meta[name="description"]')?.getAttribute('content') || '';
+        const image = document.querySelector('meta[property="og:image"]')?.getAttribute('content') || '';
+        let shareUrl = '';
+        switch (key) {
+            case 'pinterest':
+                shareUrl = `http://pinterest.com/pin/create/button/?url=${encodeURIComponent(trackingUrl)}&media=${encodeURIComponent(image)}&description=${encodeURIComponent(description)}`;
+                break;
+            case 'facebook':
+                shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(trackingUrl)}`;
+                break;
+            case 'twitter':
+                shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(trackingUrl)}&text=${encodeURIComponent(title)}`;
+                break;
+            case 'telegram':
+                shareUrl = `https://t.me/share/url?url=${encodeURIComponent(trackingUrl)}&text=${encodeURIComponent(title)}`;
+                break;
+            case 'whatsapp':
+                shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(title + ':: ' + trackingUrl)}`;
+                break;
+            case 'reddit':
+                const redditTitle = title || document.title || 'Check this out';
+                shareUrl = `https://reddit.com/submit?url=${encodeURIComponent(trackingUrl)}&title=${encodeURIComponent(redditTitle + ':: ')}`;
+                break;
+            case 'messenger':
+                shareUrl = `https://www.facebook.com/dialog/send?link=${encodeURIComponent(trackingUrl)}&app_id=YOUR_FB_APP_ID&redirect_uri=${encodeURIComponent(window.location.href)}`;
+                break;
+            case 'linkedin':
+                shareUrl = `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(trackingUrl)}&title=${encodeURIComponent(title)}&summary=${encodeURIComponent(description)}`;
+                break;
+            case 'email':
+                shareUrl = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(description + '\n\n' + trackingUrl)}`;
+                break;
+        }
+        window.open(shareUrl, `share-${key}`,
+            'width=750,height=550,toolbar=0,menubar=0,location=0,status=0');
+    }
+</script>
